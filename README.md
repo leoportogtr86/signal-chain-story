@@ -1,2 +1,3 @@
-# signal-chain-story
-Jornada visual da cadeia de sinal da guitarra, com presets e animação por rolagem.
+# Signal Chain Story
+
+Uma jornada pela cadeia de sinal da guitarra.
