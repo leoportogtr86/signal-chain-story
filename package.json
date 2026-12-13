@@ -15,18 +15,19 @@
   },
   "devDependencies": {
     "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
     "eslint": "^9",
+    "jsdom": "^26",
     "prettier": "^3",
     "typescript": "^5.9",
     "typescript-eslint": "^8",
     "vite": "^7",
-    "vitest": "^3",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "@vitejs/plugin-react": "^5",
-    "jsdom": "^26"
+    "vitest": "^3"
   },
   "dependencies": {
+    "@theatre/core": "^0.7.2",
     "react": "^19",
     "react-dom": "^19"
   }
