@@ -38,12 +38,12 @@ export function useScrollProgress(
         : undefined;
     observer?.observe(container);
     if (document.body) observer?.observe(document.body);
+    let cancelled = false;
     document.fonts?.ready
       .then(() => {
         if (!cancelled) measure();
       })
       .catch(() => undefined);
-    let cancelled = false;
     return () => {
       cancelled = true;
       window.removeEventListener("scroll", requestDraw);
