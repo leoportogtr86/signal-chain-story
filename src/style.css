@@ -408,3 +408,80 @@ dd {
     scroll-margin-top: 255px;
   }
 }
+
+.rack {
+  padding-bottom: 36px;
+}
+.cable {
+  inset: auto 7.15% 17px;
+}
+.node {
+  position: relative;
+}
+.node::after {
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 1px);
+  height: 19px;
+  width: 2px;
+  background: #ad9a84;
+  content: "";
+}
+.signal-track {
+  display: none;
+  pointer-events: none;
+  position: absolute;
+  inset: auto 7.15% 18px;
+}
+.stage[data-motion="true"] .signal-track {
+  display: block;
+}
+.signal-travel {
+  transform: translateX(var(--travel, 0%));
+}
+.signal-dot {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffd6a8;
+  box-shadow: 0 0 12px #ffa761;
+  opacity: var(--pulse, 1);
+}
+.stage[data-motion="true"] .node[data-current="true"] {
+  box-shadow: 0 0 12px #ffbf873a;
+}
+.chapter[data-active="true"] .settings {
+  transform: translateY(var(--entry-offset, 0));
+}
+
+@media (max-width: 720px) {
+  .rack {
+    padding-bottom: 15px;
+  }
+  .node::after {
+    height: 9px;
+  }
+  .cable {
+    bottom: 6px;
+  }
+  .signal-track {
+    bottom: 7px;
+  }
+  .signal-dot {
+    width: 8px;
+    height: 8px;
+    top: -4px;
+    left: -4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage[data-motion="true"] .signal-track {
+    display: none;
+  }
+  .chapter[data-active="true"] .settings {
+    transform: none;
+  }
+}

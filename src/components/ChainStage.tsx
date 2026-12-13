@@ -1,3 +1,4 @@
+import type { RefObject } from "react";
 import type { ChainBlock } from "../data/chain";
 import { copy } from "../data/copy";
 import type { Preset } from "../data/presets";
@@ -6,13 +7,15 @@ export function ChainStage({
   blocks,
   preset,
   active,
+  stageRef,
 }: {
   blocks: readonly ChainBlock[];
   preset?: Preset;
   active: number;
+  stageRef: RefObject<HTMLElement | null>;
 }) {
   return (
-    <figure className="stage" aria-label={copy.diagram}>
+    <figure className="stage" ref={stageRef} aria-label={copy.diagram}>
       <figcaption>
         <span>{copy.input}</span>
         <span>{copy.output}</span>
@@ -30,6 +33,11 @@ export function ChainStage({
             <strong>{block.shortName}</strong>
           </div>
         ))}
+        <div className="signal-track">
+          <div className="signal-travel">
+            <span className="signal-dot" />
+          </div>
+        </div>
       </div>
     </figure>
   );

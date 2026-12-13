@@ -7,17 +7,20 @@ export function BlockSection({
   settings,
   index,
   total,
+  active,
 }: {
   block: ChainBlock;
   settings: BlockSettings | undefined;
   index: number;
   total: number;
+  active: boolean;
 }) {
   const label = `title-${block.id}`;
   return (
     <section
       id={block.id}
       className="chapter"
+      data-active={active}
       aria-labelledby={label}
       tabIndex={-1}
     >

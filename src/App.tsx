@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useCallback, useRef, useState, type CSSProperties } from "react";
 import { BlockSection } from "./components/BlockSection";
 import { ChainStage } from "./components/ChainStage";
 import { PresetPicker } from "./components/PresetPicker";
@@ -8,12 +8,31 @@ import { copy } from "./data/copy";
 import { presets } from "./data/presets";
 import { validPresets } from "./data/validate";
 
+import { useMotion } from "./theatre/useMotion";
+import { useScrollProgress } from "./theatre/useScrollProgress";
+
 const available = validPresets(presets);
 
 export function App() {
   const [selected, setSelected] = useState(available[0]?.id ?? "");
   const preset = available.find(({ id }) => id === selected) ?? available[0];
-  const active = 0;
+  const [active, setActive] = useState(0);
+  const activeRef = useRef(0);
+  const chapters = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLElement>(null);
+  const paint = useMotion(stage, chapters, chain.length - 1);
+  const onProgress = useCallback(
+    (progress: number) => {
+      const index = Math.round(progress * (chain.length - 1));
+      if (activeRef.current !== index) {
+        activeRef.current = index;
+        setActive(index);
+      }
+      paint(progress);
+    },
+    [paint],
+  );
+  useScrollProgress(chapters, onProgress);
   return (
     <div
       id="inicio"
@@ -78,10 +97,15 @@ export function App() {
                 copy.unavailable
               )}
             </div>
-            <ChainStage blocks={chain} preset={preset} active={active} />
+            <ChainStage
+              blocks={chain}
+              preset={preset}
+              active={active}
+              stageRef={stage}
+            />
             <ProgressRail blocks={chain} active={active} />
           </aside>
-          <div className="chapters">
+          <div className="chapters" ref={chapters}>
             {chain.map((block, index) => (
               <BlockSection
                 key={block.id}
@@ -89,6 +113,7 @@ export function App() {
                 index={index}
                 total={chain.length}
                 settings={preset?.blocks[block.id]}
+                active={index === active}
               />
             ))}
           </div>
