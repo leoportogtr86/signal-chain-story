@@ -1,6 +1,6 @@
 export const copy = {
   brand: "Signal Chain Story",
-  title: "O caminho do sinal.",
+  title: "O caminho do sinal",
   intro:
     "Da primeira palhetada à última cauda de reverb. Siga o cabo e veja o que cada bloco faz com o timbre da guitarra.",
   start: "Seguir o sinal",

@@ -485,3 +485,38 @@ dd {
     transform: none;
   }
 }
+
+/* O preset colore texto e sinal; os dados com contraste não dependem do brilho. */
+.stage {
+  --signal: color-mix(in srgb, var(--accent) 42%, #ffe4bc);
+}
+.signal-dot {
+  background: var(--signal);
+  box-shadow: 0 0 12px var(--signal);
+}
+.node[data-current="true"] {
+  border-color: var(--signal);
+}
+.node[data-enabled="true"][data-current="true"] .lamp {
+  background: var(--signal);
+}
+.node,
+.lamp,
+.hero-cable,
+.progress a {
+  transition:
+    border-color 180ms,
+    background-color 180ms,
+    color 180ms;
+}
+.settings-values {
+  animation: preset-enter 180ms ease-out;
+}
+@keyframes preset-enter {
+  from {
+    transform: translateY(4px);
+  }
+  to {
+    transform: none;
+  }
+}

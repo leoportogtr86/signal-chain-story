@@ -57,7 +57,10 @@ export function App() {
       <main>
         <div className="intro">
           <div className="intro-copy">
-            <h1>{copy.title}</h1>
+            <h1>
+              {copy.title}
+              <span>.</span>
+            </h1>
             <p>{copy.intro}</p>
             <a className="start" href="#guitar">
               {copy.start} <span aria-hidden="true">↓</span>
@@ -113,6 +116,7 @@ export function App() {
                 index={index}
                 total={chain.length}
                 settings={preset?.blocks[block.id]}
+                presetId={preset?.id}
                 active={index === active}
               />
             ))}

@@ -8,12 +8,14 @@ export function BlockSection({
   index,
   total,
   active,
+  presetId,
 }: {
   block: ChainBlock;
   settings: BlockSettings | undefined;
   index: number;
   total: number;
   active: boolean;
+  presetId: string | undefined;
 }) {
   const label = `title-${block.id}`;
   return (
@@ -33,18 +35,20 @@ export function BlockSection({
         <p className="explanation">{block.description}</p>
         {settings && (
           <div className="settings">
-            <p className="status" data-enabled={settings.enabled}>
-              <span aria-hidden="true">{settings.enabled ? "●" : "○"}</span>{" "}
-              {settings.enabled ? copy.enabled : copy.disabled}
-            </p>
-            <dl>
-              {settings.params.map(({ label: name, value }) => (
-                <div key={name}>
-                  <dt>{name}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="settings-values" key={presetId}>
+              <p className="status" data-enabled={settings.enabled}>
+                <span aria-hidden="true">{settings.enabled ? "●" : "○"}</span>{" "}
+                {settings.enabled ? copy.enabled : copy.disabled}
+              </p>
+              <dl>
+                {settings.params.map(({ label: name, value }) => (
+                  <div key={name}>
+                    <dt>{name}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         )}
       </div>
