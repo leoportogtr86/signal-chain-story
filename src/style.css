@@ -620,3 +620,24 @@ h1 span {
     transition: none;
   }
 }
+
+/* O cabeçalho fixo evita que focar o seletor puxe a página para o início. */
+.experience {
+  padding-top: 64px;
+}
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+}
+.chapter:focus-visible {
+  outline: none;
+}
+.chapter:focus-visible .chapter-inner {
+  outline: 3px solid #3560a0;
+  outline-offset: 5px;
+}
+@media (max-width: 720px) {
+  .experience {
+    padding-top: 57px;
+  }
+}

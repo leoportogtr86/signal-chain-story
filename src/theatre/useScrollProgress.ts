@@ -19,14 +19,11 @@ export function useScrollProgress(
       if (!frame) frame = window.requestAnimationFrame(draw);
     };
     const measure = () => {
-      const trigger =
-        window.innerWidth > 720
-          ? window.innerHeight * 0.42
-          : Math.min(275, window.innerHeight * 0.68);
-      points = sections.map(
-        (section) =>
-          section.getBoundingClientRect().top + window.scrollY - trigger,
-      );
+      points = sections.map((section) => {
+        const anchor =
+          parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+        return section.getBoundingClientRect().top + window.scrollY - anchor;
+      });
       requestDraw();
     };
     measure();
