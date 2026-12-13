@@ -180,6 +180,7 @@ h1 {
   font-size: 0.79rem;
 }
 .stage {
+  overflow: clip;
   background: #272522;
   color: #f9f0e2;
   border-radius: 3px;
